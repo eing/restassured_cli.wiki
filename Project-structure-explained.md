@@ -7,7 +7,8 @@ Using the command
 > Created project for smallbusiness service ...
 
 ### smallbusiness 
-This is the root folder and contains both software under test as well as test code. You can ignore this root folder and copy 'testing' folder to your project. This root project is to demonstrate that testing folder should reside with the software under test in the same repo.
+This is the root folder that would typically contain both software under test (SUT) as well as test code. You can ignore this root folder and copy 'testing' folder to your project. This root project is to demonstrate that testing folder should reside with the SUT in the same repo.
+
 * pom.xml : do not use this pom file. This pom file allows this project to be built, tested and released in our CI environment and thus contain environment specific info and parent pom file.
 
 ### testing
