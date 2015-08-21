@@ -12,10 +12,13 @@ Examples
    restassured_cli -p 1.0.0 -j 1.8 -f com.intuit.samples smallbusiness
 
 ### Service test projects with no test examples, with no option (default)
+
     $./restassured_cli com.intuit.samples smallbusiness
 
 ### Service test projects with test samples, with -f option
+
     $./restassured com.intuit.samples smallbusiness -f
 
 ### Service test projects of project version 1.0.0, with -p option
+
     $./restassured com.intuit.samples smallbusiness -p 1.0.0
