@@ -77,6 +77,6 @@ ServiceTestBase.java: commonly used REST-Assured variables you can use in your t
 	public RequestSpecification requestSpec;
 	public RequestSpecBuilder requestSpecBuilder;
 	public Response response;
-        public ResponseSpecification responseSpec;
+	public ResponseSpecification responseSpec;
 	public ResponseSpecBuilder responseSpecBuilder;	
 ```
