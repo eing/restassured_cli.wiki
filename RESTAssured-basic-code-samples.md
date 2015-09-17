@@ -37,6 +37,7 @@
     List<Map> phones = from(resp.asString()).get("customer.phone.findAll { phone-> phone.type == \"work\" }");
 Or
 
+    // SampleComponentTest.testComplexAssertionsUsingGroovyClosures()
     List<HashMap> phones =
             given().
                     spec(requestSpec).
