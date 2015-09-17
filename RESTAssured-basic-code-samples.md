@@ -35,3 +35,12 @@
 ### SampleComponentTest.testGetOnlyWorkPhones()
     Response resp = given().spec(requestSpec).get("/customers/4");
     List<Map> phones = from(resp.asString()).get("customer.phone.findAll { phone-> phone.type == \"work\" }");
+Or
+
+    List<HashMap> phones =
+            given().
+                    spec(requestSpec).
+            when().
+                    get("/customers/5").
+            then().
+                    extract().jsonPath().get("customer.phone.findAll { phone -> phone.type == \"work\" }");
