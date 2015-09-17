@@ -13,9 +13,25 @@
     Customer customer = new Customer();
     customer.setFirstname("Jane");
     customer.setLastname("Smith");
-    Response response =
-            given().
-                    spec(requestSpec).
-                    body(customer).
-            when().
-                    post("/customers/");
+    given().
+            spec(requestSpec).
+            body(customer).
+    when().
+            post("/customers/");
+
+### SampleComponentTest.testObjectDeserialization()
+    Customer customer =
+        given().
+            spec(requestSpec).
+        when().
+            get("/customers/3").
+        then().assertThat().
+            extract().jsonPath().getObject("customer", Customer.class);
+
+### SampleComponentTest.testGetListOfAllPhones()
+    Response resp = given().spec(requestSpec).get("/customers/4");
+    List<HashMap> phones = from(resp.asString()).getList("customer.phone", HashMap.class);
+
+### SampleComponentTest.testGetOnlyWorkPhones()
+    Response resp = given().spec(requestSpec).get("/customers/4");
+    List<Map> phones = from(resp.asString()).get("customer.phone.findAll { phone-> phone.type == \"work\" }");
