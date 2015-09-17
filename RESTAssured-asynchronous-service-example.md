@@ -40,3 +40,48 @@
             }
         };
     }
+
+### Stubbing responses with WireMock
+        // returns 202: request has been accepted for processing, but the processing has not been completed
+        wireMockServer.
+                givenThat(
+                        any(urlMatching("/batch")).
+                                willReturn(aResponse().
+                                        withHeader("Content-Type", ContentType.JSON.toString()).
+                                        withHeader("X-AX-TRANSACTIONID", "1290").
+                                        withStatus(202)));
+        // returns
+        // 1. state:IN_PROGRESS in header for first and second requests
+        // 2. state:COMPLETE in header on the third request
+        wireMockServer.
+                givenThat(
+                        get(urlMatching("/batch/[0-9]+/status")).
+                                inScenario("Get batch status").
+                        whenScenarioStateIs(STARTED).
+                                willReturn(aResponse().
+                                    withStatus(200).
+                                    withHeader("Content-Type", ContentType.JSON.toString()).
+                                    withHeader("state", "IN_PROGRESS")).
+                                willSetStateTo("Second get status attempt"));
+
+        wireMockServer.
+                givenThat(
+                        get(urlMatching("/batch/[0-9]+/status")).
+                                inScenario("Get batch status").
+                        whenScenarioStateIs("Second get status attempt").
+                                willReturn(aResponse().
+                                        withStatus(200).
+                                        withHeader("Content-Type", ContentType.JSON.toString()).
+                                        withHeader("state", "IN_PROGRESS")).
+                                willSetStateTo("Third get status attempt"));
+
+        wireMockServer.
+                givenThat(
+                        get(urlMatching("/batch/[0-9]+/status")).
+                                inScenario("Get batch status").
+                        whenScenarioStateIs("Third get status attempt").
+                                willReturn(aResponse().
+                                        withStatus(200).
+                                        withHeader("Content-Type", ContentType.JSON.toString()).
+                                        withHeader("state", "COMPLETE")).
+                                willSetStateTo("Batch activity completed"));
