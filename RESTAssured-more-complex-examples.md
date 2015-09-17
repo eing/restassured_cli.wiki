@@ -8,6 +8,7 @@
             then().
                     body("customer.phone.type", hasItems("work", "fax")).
                     extract().jsonPath().getObject("customer.phone[0]", Phone.class);
+
     assertThat(phone.getType(), is("work"));
 
 ### SampleComponentTest.testComplexAssertionsGetList()
@@ -19,7 +20,9 @@
             then().
                     body("customer.phone.type", hasItems("work", "fax")).
                     extract().jsonPath().getList("customer.phone", HashMap.class);
+
     assertThat(phoneList.size(), Matchers.is(3));
+
     for (HashMap phone : phoneList) {
         logger.debug(phone.toString());
         String phoneNumber = phone.get("number").toString();
